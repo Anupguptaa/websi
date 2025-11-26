@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Background Remover</title>
+    <style>
+        /* CSS Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #007bff;
+        }
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+        }
+        nav a.sign-in {
+            background-color: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+            gap: 40px;
+        }
+        .hero-text {
+            max-width: 500px;
+        }
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #6c757d;
+        }
+        .hero-image {
+            max-width: 200px;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .upload-area {
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+            background-color: #fff;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .upload-area.dragover {
+            background-color: #e9f5ff;
+        }
+        .upload-btn {
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .upload-area p {
+            color: #6c757d;
+            margin-top: 15px;
+        }
+        #image-preview {
+            max-width: 100%;
+            max-height: 250px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* How-to Section */
+        .how-to {
+            background-color: #007bff;
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin: 60px 0;
+        }
+        .how-to h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .step {
+            max-width: 300px;
+        }
+        .step .number {
+            font-size: 24px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            margin: 0 auto 15px;
+        }
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .testimonials h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .testimonial-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .card {
+            background-color: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 300px;
+            text-align: left;
+        }
+        .stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .steps, .testimonial-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">PixelCut</div>
+        <nav>
+            <a href="#">Log in</a>
+            <a href="#" class="sign-in">Sign in</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-image" style="float: left; margin-right: 20px; margin-bottom: 10px;">
+                    <img src="https://i.ibb.co/8mN7dYc/sample-image.png" alt="Woman with transparent background">
+                </div>
+                <h1>Free Image Background Remover</h1>
+                <p>Instantly remove background from any image using Pixelcut's AI background remover. It's free and no sign-up required!</p>
+            </div>
+            <div id="upload-container">
+                <div id="upload-area" class="upload-area">
+                    <button id="upload-btn" class="upload-btn">Upload Image</button>
+                    <p>or drop photos here</p>
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/heic" hidden>
+                </div>
+                 <img id="image-preview" src="#" alt="Your uploaded image" />
+                 <p id="processing-text" style="text-align: center; display: none;">Processing... please wait.</p>
+            </div>
+        </section>
+
+        <section class="how-to">
+            <div class="container">
+                <h2>How to remove background from a picture</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="number">1</div>
+                        <h3>Upload your image</h3>
+                        <p>Click Upload Image and select a JPG, PNG, or HEIC file to begin editing. For best results, use a high-quality image.</p>
+                    </div>
+                    <div class="step">
+                        <div class="number">2</div>
+                        <h3>Remove background automatically</h3>
+                        <p>Pixelcut will automatically remove the background from your image in seconds. After, you can refine the cutout.</p>
+                    </div>
+                    <div class="step">
+                        <div class="number">3</div>
+                        <h3>Download image</h3>
+                        <p>Download your image as a PNG with no background or keep editing with Pixelcut until your image is ready.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2>Pixelcut is loved by over 2 million people</h2>
+                <div class="testimonial-cards">
+                    <div class="card">
+                        <div class="stars">★★★★★</div>
+                        <h3>My favorite app</h3>
+                        <p>Great app, easy to use. Helps our small business save time and money to create different marketing materials professionally. Thank you.</p>
+                        <p><strong>Shaelyn D.</strong></p>
+                    </div>
+                    <div class="card">
+                        <div class="stars">★★★★★</div>
+                        <h3>Best background remover</h3>
+                        <p>I need a good background remover for my work and I've been through them all it feels like. This one is the best by far. It's so easy to use and the results always look amazing.</p>
+                        <p><strong>Kira H.</strong></p>
+                    </div>
+                    <div class="card">
+                        <div class="stars">★★★★★</div>
+                        <h3>Love it</h3>
+                        <p>It's amazingly easy and gives the perfect results for my bags and accessories. It looks like it was done by a professional photographer.</p>
+                        <p><strong>Mary J.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // JavaScript Functionality
+        const uploadArea = document.getElementById('upload-area');
+        const uploadBtn = document.getElementById('upload-btn');
+        const fileInput = document.getElementById('file-input');
+        const imagePreview = document.getElementById('image-preview');
+        const processingText = document.getElementById('processing-text');
+        const uploadContainer = document.getElementById('upload-container');
+
+        // Trigger file input click when the button or upload area is clicked
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and Drop functionality
+        uploadArea.addEventListener('dragover', (event) => {
+            event.preventDefault(); // Prevent default behavior
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (event) => {
+            event.preventDefault(); // Prevent default behavior
+            uploadArea.classList.remove('dragover');
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+        
+        // Handle file selection from input
+        fileInput.addEventListener('change', (event) => {
+            const files = event.target.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // Check if the file is an image
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    // Show image preview
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+
+                    // Hide the upload area
+                    uploadArea.style.display = 'none';
+                    
+                    // Show processing text
+                    processingText.style.display = 'block';
+
+                    // --- SIMULATION of background removal ---
+                    // In a real application, you would send the image to a server here.
+                    // For this example, we will just simulate a delay.
+                    setTimeout(() => {
+                         processingText.innerText = 'Background removed (simulation)!';
+                        // Here you would typically display the image with the background removed.
+                        // For this demo, we are just changing the text.
+                    }, 3000); // Simulate a 3-second processing time
+                }
+
+                reader.readAsDataURL(file);
+            } else {
+                alert('Please select an image file.');
+            }
+        }
+    </script>
+
+</body>
+</html>
